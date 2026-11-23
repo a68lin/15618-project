@@ -1,0 +1,35 @@
+
+=== 1024 x 1024  (4.2 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial           19.274    19.274       0.3       1.0x        -      8.015        1
+gpu_rowblock          0.019     0.468     272.6     998.7x        -      0.020      260
+
+=== 2048 x 2048  (16.8 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial           26.679    26.679       0.8       1.0x        -     10.888        2
+gpu_rowblock          0.052     1.716     406.1     516.0x        -      0.056      375
+
+=== 4096 x 4096  (67.1 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial          107.037   107.037       0.8       1.0x        -     43.750        2
+gpu_rowblock          0.208     6.745     404.3     515.6x        -      0.226      372
+
+=== 768 x 3072  (9.4 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial           14.944    14.944       0.8       1.0x        -      6.124        2
+gpu_rowblock          0.027     1.039     462.8     549.4x        -      0.028      453
+
+=== 4096 x 11008  (180.4 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial          287.896   287.896       0.8       1.0x        -    118.421        2
+gpu_rowblock          0.565    18.152     400.7     509.3x        -      0.617      367
+
+=== 11008 x 4096  (180.4 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial          288.108   288.108       0.8       1.0x        -    117.891        2
+gpu_rowblock          0.558    18.164     405.8     516.0x        -      0.614      369
+
+=== 1000 x 1004  (4.0 MB fp32)
+impl             compute ms  +xfer ms DRAM GB/s  vs serial   vs omp  decomp ms dec GB/s
+cpu_serial           14.722    14.722       0.3       1.0x        -      6.137        1
+gpu_rowblock          0.016     0.446     308.4     897.7x        -      0.014      353

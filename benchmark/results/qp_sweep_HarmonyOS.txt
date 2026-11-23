@@ -1,0 +1,9 @@
+qp=-1  H.265 (x265 fast, lossless): bitstream 4447400 B, ratio 3.76x (8.514 bits/weight), RMSE 0.000478, max|err| 0.00643, SNR 37.4 dB
+qp=0   H.265 (x265 fast, qp=0): bitstream 5065024 B, ratio 3.30x (9.692 bits/weight), RMSE 0.000633, max|err| 0.0191, SNR 35.0 dB
+qp=2   H.265 (x265 fast, qp=2): bitstream 4597954 B, ratio 3.64x (8.801 bits/weight), RMSE 0.000831, max|err| 0.0193, SNR 32.6 dB
+qp=4   H.265 (x265 fast, qp=4): bitstream 4342096 B, ratio 3.85x (8.313 bits/weight), RMSE 0.000966, max|err| 0.0253, SNR 31.3 dB
+qp=8   H.265 (x265 fast, qp=8): bitstream 3835683 B, ratio 4.36x (7.347 bits/weight), RMSE 0.00132, max|err| 0.0385, SNR 28.6 dB
+qp=12  H.265 (x265 fast, qp=12): bitstream 3387011 B, ratio 4.93x (6.491 bits/weight), RMSE 0.00189, max|err| 0.0565, SNR 25.5 dB
+qp=16  H.265 (x265 fast, qp=16): bitstream 2949774 B, ratio 5.66x (5.658 bits/weight), RMSE 0.00283, max|err| 0.0827, SNR 22.0 dB
+qp=22  H.265 (x265 fast, qp=22): bitstream 2300320 B, ratio 7.24x (4.419 bits/weight), RMSE 0.00547, max|err| 0.184, SNR 16.3 dB
+qp=28  H.265 (x265 fast, qp=28): bitstream 1689224 B, ratio 9.84x (3.253 bits/weight), RMSE 0.0107, max|err| 0.288, SNR 10.5 dB

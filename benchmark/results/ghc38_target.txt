@@ -1,0 +1,7 @@
+compress:   0.207 ms, floor 0.187 ms (83.9 MB min traffic), 406 GB/s = 91% of peak
+decompress: 0.226 ms, floor 0.187 ms, 371 GB/s = 83% of peak
+speedup vs cpu_serial: 518x (kernel), 15.9x (incl. transfers), 193x (decompress)
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 2.38e-07
+-- same kernel with 512 threads/block:
+compress:   0.206 ms, floor 0.187 ms (83.9 MB min traffic), 407 GB/s = 91% of peak

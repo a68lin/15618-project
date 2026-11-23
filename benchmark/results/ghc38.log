@@ -1,0 +1,133 @@
+>>> 1024 x 1024
+== tensor 1024 x 1024 (4.2 MB fp32), frames 512x512, 4 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -    19.274         -     19.274      8.015   (ms)
+gpu_rowblock       0.336     0.019     0.112      0.468      0.020
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.019 ms, floor 0.012 ms (5.3 MB min traffic), 273 GB/s = 61% of peak
+decompress: 0.020 ms, floor 0.012 ms, 260 GB/s = 58% of peak
+speedup vs cpu_serial: 1001x (kernel), 41.2x (incl. transfers), 396x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 1.19e-07
+
+quantization-only baseline: ratio 3.97x, RMSE 0.000381, max|err| 0.00538, SNR 39.4 dB
+
+all correctness checks passed
+>>> 2048 x 2048
+== tensor 2048 x 2048 (16.8 MB fp32), frames 512x512, 16 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -    26.679         -     26.679     10.888   (ms)
+gpu_rowblock       1.313     0.052     0.351      1.716      0.056
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.052 ms, floor 0.047 ms (21.0 MB min traffic), 406 GB/s = 91% of peak
+decompress: 0.056 ms, floor 0.047 ms, 375 GB/s = 84% of peak
+speedup vs cpu_serial: 516x (kernel), 15.6x (incl. transfers), 194x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 1.19e-07
+
+quantization-only baseline: ratio 3.98x, RMSE 0.000484, max|err| 0.00758, SNR 37.3 dB
+
+all correctness checks passed
+>>> 4096 x 4096
+== tensor 4096 x 4096 (67.1 MB fp32), frames 512x512, 64 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -   107.037         -    107.037     43.750   (ms)
+gpu_rowblock       5.198     0.208     1.339      6.745      0.226
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.208 ms, floor 0.187 ms (83.9 MB min traffic), 404 GB/s = 90% of peak
+decompress: 0.226 ms, floor 0.187 ms, 372 GB/s = 83% of peak
+speedup vs cpu_serial: 516x (kernel), 15.9x (incl. transfers), 194x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 2.38e-07
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000635, max|err| 0.00712, SNR 35.1 dB
+
+all correctness checks passed
+>>> 768 x 3072
+== tensor 768 x 3072 (9.4 MB fp32), frames 512x512, 12 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -    14.944         -     14.944      6.124   (ms)
+gpu_rowblock       0.745     0.027     0.266      1.039      0.028
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.027 ms, floor 0.028 ms (12.6 MB min traffic), 463 GB/s = 103% of peak
+decompress: 0.028 ms, floor 0.028 ms, 453 GB/s = 101% of peak
+speedup vs cpu_serial: 549x (kernel), 14.4x (incl. transfers), 220x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 1.19e-07
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000533, max|err| 0.00663, SNR 36.7 dB
+
+all correctness checks passed
+>>> 4096 x 11008
+== tensor 4096 x 11008 (180.4 MB fp32), frames 512x512, 176 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -   287.896         -    287.896    118.421   (ms)
+gpu_rowblock      13.948     0.565     3.639     18.152      0.617
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.565 ms, floor 0.506 ms (226.5 MB min traffic), 401 GB/s = 89% of peak
+decompress: 0.617 ms, floor 0.506 ms, 367 GB/s = 82% of peak
+speedup vs cpu_serial: 509x (kernel), 15.9x (incl. transfers), 192x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 2.38e-07
+
+quantization-only baseline: ratio 4.00x, RMSE 0.000977, max|err| 0.0105, SNR 31.4 dB
+
+all correctness checks passed
+>>> 11008 x 4096
+== tensor 11008 x 4096 (180.4 MB fp32), frames 512x512, 176 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -   288.108         -    288.108    117.892   (ms)
+gpu_rowblock      13.958     0.558     3.648     18.164      0.614
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.558 ms, floor 0.506 ms (226.6 MB min traffic), 406 GB/s = 91% of peak
+decompress: 0.614 ms, floor 0.506 ms, 369 GB/s = 82% of peak
+speedup vs cpu_serial: 516x (kernel), 15.9x (incl. transfers), 192x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 2.38e-07
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000625, max|err| 0.00888, SNR 35.2 dB
+
+all correctness checks passed
+>>> 1000 x 1004
+== tensor 1000 x 1004 (4.0 MB fp32), frames 512x512, 4 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -    14.721         -     14.721      6.137   (ms)
+gpu_rowblock       0.321     0.016     0.108      0.446      0.014
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   0.016 ms, floor 0.011 ms (5.1 MB min traffic), 308 GB/s = 69% of peak
+decompress: 0.014 ms, floor 0.011 ms, 353 GB/s = 79% of peak
+speedup vs cpu_serial: 895x (kernel), 33.0x (incl. transfers), 427x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 5.96e-08
+
+quantization-only baseline: ratio 3.97x, RMSE 0.00035, max|err| 0.00327, SNR 40.1 dB
+
+all correctness checks passed

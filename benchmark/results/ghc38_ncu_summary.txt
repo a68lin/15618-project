@@ -1,0 +1,3 @@
+kernel                                               block              grid  time us DRAM rd MB DRAM wr MB DRAM %pk L2 hit%  warps%  regs
+k_rowblock<4>                                                                   210.0       67.1       15.3     90.3    20.5    95.8    63
+k_unpack_dequant16                                                              224.9       16.8       65.3     84.0    88.9    90.8    34

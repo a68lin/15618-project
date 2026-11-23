@@ -1,0 +1,245 @@
+>>> 1024 x 1024
+== tensor 1024 x 1024 (4.2 MB fp32), frames 512x512, 4 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -     2.061     3.703     7.759    13.523         -     13.523     4.928   (ms)
+cpu_omp_8t             -         -         -         -     0.497         -      0.497     0.041
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive          0.341     0.151     0.017     0.021     0.190     0.106      0.637     0.038
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 1.19e-07
+gpu_fused2         0.342     0.011     0.000     0.013     0.024     0.106      0.472     0.014
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 1.19e-07
+gpu_onepass        0.342     0.000     0.000     0.000     0.020     0.106      0.468     0.014
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 1.19e-07
+gpu_pipe_4s            -         -         -         -         -         -      0.405         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.3 GB/s (kernels, fp32 in)
+  cpu_omp_8t         27.2x     27.2x    119.9x       8.4 GB/s (kernels, fp32 in)
+  gpu_naive          71.3x     21.2x    128.6x      22.1 GB/s (kernels, fp32 in)
+  gpu_fused2        561.9x     28.6x    359.8x     174.3 GB/s (kernels, fp32 in)
+  gpu_onepass       678.3x     28.9x    341.4x     210.4 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     33.4x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 3.97x, RMSE 0.000381, max|err| 0.00538, SNR 39.4 dB
+
+all correctness checks passed
+>>> 2048 x 2048
+== tensor 2048 x 2048 (16.8 MB fp32), frames 512x512, 16 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -     4.755     8.492    17.347    30.594         -     30.594    10.888   (ms)
+cpu_omp_8t             -         -         -         -     1.306         -      1.306     0.863
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive          1.313     0.295     0.063     0.081     0.438     0.350      2.101     0.143
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 1.19e-07
+gpu_fused2         1.313     0.045     0.000     0.056     0.101     0.350      1.764     0.057
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 1.19e-07
+gpu_onepass        1.313     0.000     0.000     0.000     0.063     0.350      1.726     0.058
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 1.19e-07
+gpu_pipe_4s            -         -         -         -         -         -      1.506         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.5 GB/s (kernels, fp32 in)
+  cpu_omp_8t         23.4x     23.4x     12.6x      12.8 GB/s (kernels, fp32 in)
+  gpu_naive          69.8x     14.6x     75.9x      38.3 GB/s (kernels, fp32 in)
+  gpu_fused2        303.6x     17.3x    189.7x     166.5 GB/s (kernels, fp32 in)
+  gpu_onepass       489.3x     17.7x    186.2x     268.3 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     20.3x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 3.98x, RMSE 0.000484, max|err| 0.00758, SNR 37.3 dB
+
+all correctness checks passed
+>>> 4096 x 4096
+== tensor 4096 x 4096 (67.1 MB fp32), frames 512x512, 64 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -    19.014    33.784    68.947   121.745         -    121.745    43.768   (ms)
+cpu_omp_8t             -         -         -         -     5.304         -      5.304     5.214
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive          5.201     0.738     0.289     0.381     1.408     1.340      7.949     0.670
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 2.38e-07
+gpu_fused2         5.202     0.164     0.000     0.213     0.376     1.339      6.917     0.234
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 2.38e-07
+gpu_onepass        5.202     0.000     0.000     0.000     0.302     1.339      6.842     0.234
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 2.38e-07
+gpu_pipe_4s            -         -         -         -         -         -      5.908         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.6 GB/s (kernels, fp32 in)
+  cpu_omp_8t         23.0x     23.0x      8.4x      12.7 GB/s (kernels, fp32 in)
+  gpu_naive          86.5x     15.3x     65.3x      47.7 GB/s (kernels, fp32 in)
+  gpu_fused2        323.5x     17.6x    186.6x     178.3 GB/s (kernels, fp32 in)
+  gpu_onepass       403.7x     17.8x    186.9x     222.5 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     20.6x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000635, max|err| 0.00712, SNR 35.1 dB
+
+all correctness checks passed
+>>> 768 x 3072
+== tensor 768 x 3072 (9.4 MB fp32), frames 512x512, 12 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -     2.624     4.686     9.680    16.991         -     16.991     6.122   (ms)
+cpu_omp_8t             -         -         -         -     0.961         -      0.961     0.315
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive          0.746     0.468     0.037     0.058     0.562     0.266      1.574     0.083
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 1.19e-07
+gpu_fused2         0.746     0.026     0.000     0.033     0.060     0.266      1.072     0.034
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 1.19e-07
+gpu_onepass        0.745     0.000     0.000     0.000     0.043     0.266      1.055     0.033
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 1.19e-07
+gpu_pipe_4s            -         -         -         -         -         -      0.927         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.6 GB/s (kernels, fp32 in)
+  cpu_omp_8t         17.7x     17.7x     19.4x       9.8 GB/s (kernels, fp32 in)
+  gpu_naive          30.2x     10.8x     73.8x      16.8 GB/s (kernels, fp32 in)
+  gpu_fused2        284.1x     15.9x    180.8x     157.8 GB/s (kernels, fp32 in)
+  gpu_onepass       393.6x     16.1x    182.9x     218.6 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     18.3x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000533, max|err| 0.00663, SNR 36.7 dB
+
+all correctness checks passed
+>>> 4096 x 11008
+== tensor 4096 x 11008 (180.4 MB fp32), frames 512x512, 176 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -    51.180    90.736   185.650   327.567         -    327.567   118.094   (ms)
+cpu_omp_8t             -         -         -         -    14.282         -     14.282    14.000
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive         13.951     1.637     0.651     0.857     3.146     3.639     20.736     1.480
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 2.38e-07
+gpu_fused2        13.951     0.438     0.000     0.564     1.002     3.639     18.592     0.646
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 2.38e-07
+gpu_onepass       13.953     0.000     0.000     0.000     0.951     3.639     18.542     0.644
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 2.38e-07
+gpu_pipe_4s            -         -         -         -         -         -     15.852         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.6 GB/s (kernels, fp32 in)
+  cpu_omp_8t         22.9x     22.9x      8.4x      12.6 GB/s (kernels, fp32 in)
+  gpu_naive         104.1x     15.8x     79.8x      57.3 GB/s (kernels, fp32 in)
+  gpu_fused2        326.8x     17.6x    182.9x     179.9 GB/s (kernels, fp32 in)
+  gpu_onepass       344.6x     17.7x    183.4x     189.7 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     20.7x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 4.00x, RMSE 0.000977, max|err| 0.0105, SNR 31.4 dB
+
+all correctness checks passed
+>>> 11008 x 4096
+== tensor 11008 x 4096 (180.4 MB fp32), frames 512x512, 176 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -    51.273    90.834   185.522   327.628         -    327.628   117.880   (ms)
+cpu_omp_8t             -         -         -         -    14.648         -     14.648    13.902
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive         13.952     1.108     0.655     0.855     2.616     3.648     20.216     1.490
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 2.38e-07
+gpu_fused2        13.953     0.439     0.000     0.566     1.005     3.648     18.605     0.641
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 2.38e-07
+gpu_onepass       13.975     0.000     0.000     0.000     0.822     3.648     18.445     0.641
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 2.38e-07
+gpu_pipe_4s            -         -         -         -         -         -     16.418         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.6 GB/s (kernels, fp32 in)
+  cpu_omp_8t         22.4x     22.4x      8.5x      12.3 GB/s (kernels, fp32 in)
+  gpu_naive         125.2x     16.2x     79.1x      68.9 GB/s (kernels, fp32 in)
+  gpu_fused2        326.1x     17.6x    183.8x     179.5 GB/s (kernels, fp32 in)
+  gpu_onepass       398.6x     17.8x    183.9x     219.4 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     20.0x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000625, max|err| 0.00888, SNR 35.2 dB
+
+all correctness checks passed
+>>> 1000 x 1003
+== tensor 1000 x 1003 (4.0 MB fp32), frames 512x512, 4 frames, dist=llm
+
+impl                 H2D    minmax     quant      pack   kernels       D2H    end2end    decomp
+cpu_serial             -     2.535     4.620     9.661    16.816         -     16.816     6.131   (ms)
+cpu_omp_8t             -         -         -         -     0.643         -      0.643     0.053
+
+correctness:
+  [ OK ] cpu_omp_8t   frames + metadata bit-identical to CPU reference
+  [ OK ] cpu_omp_8t   decompress max |diff| vs CPU reference = 0
+
+GPU: NVIDIA GeForce RTX 2080, host memory pinned
+gpu_naive          0.321     0.088     0.016     0.021     0.125     0.109      0.555     0.037
+  [ OK ] gpu_naive    frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_naive    decompress max |diff| vs CPU reference = 2.38e-07
+gpu_fused2         0.321     0.013     0.000     0.013     0.026     0.109      0.455     0.023
+  [ OK ] gpu_fused2   frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_fused2   decompress max |diff| vs CPU reference = 2.38e-07
+gpu_onepass        0.321     0.013     0.000     0.013     0.025     0.109      0.455     0.022
+  [ OK ] gpu_onepass  frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_onepass  decompress max |diff| vs CPU reference = 2.38e-07
+gpu_pipe_4s            -         -         -         -         -         -      0.398         -
+  [ OK ] gpu_pipe_4s  frames + metadata bit-identical to CPU reference
+
+speedup vs cpu_serial (compress kernels / compress incl. transfers / decompress):
+  cpu_serial          1.0x      1.0x      1.0x       0.2 GB/s (kernels, fp32 in)
+  cpu_omp_8t         26.1x     26.1x    114.9x       6.2 GB/s (kernels, fp32 in)
+  gpu_naive         134.6x     30.3x    165.9x      32.1 GB/s (kernels, fp32 in)
+  gpu_fused2        659.3x     36.9x    271.0x     157.3 GB/s (kernels, fp32 in)
+  gpu_onepass       661.8x     36.9x    273.3x     157.9 GB/s (kernels, fp32 in)
+  gpu_pipe_4s         0.0x     42.2x      0.0x       0.0 GB/s (kernels, fp32 in)
+
+quantization-only baseline: ratio 3.97x, RMSE 0.000356, max|err| 0.00511, SNR 39.9 dB
+
+all correctness checks passed

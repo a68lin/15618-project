@@ -1,0 +1,61 @@
+==PROF== Connected to process 43909 (/afs/andrew.cmu.edu/usr3/alexlin3/15618-project/tcomp)
+== tensor 4096 x 4096 (67.1 MB fp32), frames 512x512, 64 frames, dist=llm
+
+impl                 H2D    kernel       D2H    end2end     decomp
+cpu_serial             -   107.371         -    107.371     43.854   (ms)
+gpu_rowblock       5.208   118.312     1.374    124.893    118.680
+
+GPU: NVIDIA GeForce RTX 2080, peak DRAM bandwidth 448 GB/s, 256 threads/block, host memory pinned
+compress:   118.312 ms, floor 0.187 ms (83.9 MB min traffic), 1 GB/s = 0% of peak
+decompress: 118.680 ms, floor 0.187 ms, 1 GB/s = 0% of peak
+speedup vs cpu_serial: 1x (kernel), 0.9x (incl. transfers), 0x (decompress)
+
+correctness:
+  [ OK ] gpu_rowblock frames + metadata bit-identical to CPU reference
+  [ OK ] gpu_rowblock decompress max |diff| vs CPU reference = 2.38e-07
+
+quantization-only baseline: ratio 3.99x, RMSE 0.000635, max|err| 0.00712, SNR 35.1 dB
+
+all correctness checks passed
+==PROF== Disconnected from process 43909
+"ID","Process ID","Process Name","Host Name","Kernel Name","Kernel Time","Context","Stream","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","dram__bytes_read.sum","byte","67,125,248"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","dram__bytes_write.sum","byte","15,326,336"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","90.34"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","gpu__time_duration.sum","nsecond","209,984"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","launch__occupancy_limit_registers","block","4"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","launch__registers_per_thread","register/thread","63"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","20.47"
+"0","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:45","1","7","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","95.80"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_read.sum","byte","16,820,992"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_write.sum","byte","65,314,944"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","84.05"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","gpu__time_duration.sum","nsecond","224,864"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__occupancy_limit_registers","block","6"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__registers_per_thread","register/thread","34"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","88.87"
+"1","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","90.85"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_read.sum","byte","67,109,184"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_write.sum","byte","15,328,576"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","90.05"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","gpu__time_duration.sum","nsecond","210,592"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__occupancy_limit_registers","block","4"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__registers_per_thread","register/thread","63"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","20.47"
+"2","43909","tcomp","127.0.0.1","void k_rowblock<(int)4>(const float *, KL, float *, float *, unsigned char *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","95.69"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_read.sum","byte","16,810,240"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_write.sum","byte","65,315,200"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","83.58"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","gpu__time_duration.sum","nsecond","226,048"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__occupancy_limit_registers","block","6"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__registers_per_thread","register/thread","34"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","88.73"
+"3","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","90.24"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_read.sum","byte","16,819,712"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__bytes_write.sum","byte","65,317,280"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","83.40"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","gpu__time_duration.sum","nsecond","226,592"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__occupancy_limit_registers","block","6"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","launch__registers_per_thread","register/thread","34"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","88.83"
+"4","43909","tcomp","127.0.0.1","k_unpack_dequant16(const unsigned char *, KL, const float *, const float *, float *)","2026-Nov-22 18:58:46","1","7","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","90.49"
