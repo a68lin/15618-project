@@ -9,17 +9,22 @@ FLAGS  = $(NVCC_HOSTFLAGS) -O3 -std=c++17 -arch=$(ARCH) -Isrc -Ibenchmark -linei
 BENCH_OBJS = build/compress_cpu.o build/compress_gpu.o build/gpu_helper.o build/bench_helper.o build/codec.o
 HDRS = $(wildcard src/*.h benchmark/*.h)
 
-all: tcomp tcomp_bench
+all: tcomp tcomp_bench tcomp_encode
 
 tcomp: build/main.o build/compress_gpu.o build/gpu_helper.o
 	$(NVCC) $(FLAGS) -o $@ $^
 tcomp_bench: build/benchmark.o $(BENCH_OBJS)
 	$(NVCC) $(FLAGS) -o $@ $^
+tcomp_encode: build/parallel_encode.o build/compress_gpu.o build/gpu_helper.o
+	$(NVCC) $(FLAGS) -o $@ $^ -lpthread
 
 build/main.o: src/main.cpp $(HDRS)
 	@mkdir -p build
 	$(NVCC) $(FLAGS) -c -o $@ $<
 build/benchmark.o: benchmark/benchmark.cpp $(HDRS)
+	@mkdir -p build
+	$(NVCC) $(FLAGS) -c -o $@ $<
+build/parallel_encode.o: encode/parallel_encode.cpp $(HDRS)
 	@mkdir -p build
 	$(NVCC) $(FLAGS) -c -o $@ $<
 build/compress_cpu.o: src/compress.cpp $(HDRS)
@@ -39,6 +44,6 @@ build/codec.o: benchmark/codec.cpp $(HDRS)
 	$(NVCC) $(FLAGS) -c -o $@ $<
 
 clean:
-	rm -rf tcomp tcomp_bench build
+	rm -rf tcomp tcomp_bench tcomp_encode build
 
 .PHONY: all clean
